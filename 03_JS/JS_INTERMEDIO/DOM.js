@@ -1,4 +1,6 @@
 /* 
+ 
+    Dom permite acceder y manipular el contenido, estructura y estilo de un documento HTML desde JavaScript.
 
     ---------------document---------------
 

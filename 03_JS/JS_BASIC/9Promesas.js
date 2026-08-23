@@ -29,6 +29,7 @@
         new promise         (Su funcion es crear un objeto de promesa el cual se agregan dos funciones como resolve o reject
                             donde resolve se ejecuta siempre y cuando una funcion sea verdadera y reject lo contrario.
                                                                 //Nota: El valor antes de ejecutar promise es pending).
+
                                 const promesAR = {
                                         direccion: "Miami",
                                         order: "O23215",
@@ -42,43 +43,43 @@
                                             advertencias: 0
                                         }
                                     }
-                                    function ordenPedido() {
-                                        return new Promise(function (resolve, reject) {    //Se agrega la funcion new y Promise para crear un objeto promesa.
-                                            if (promesAR.direccion === "Miami" && promesAR.order === "O2321" && promesAR.producto === "pizza") {
-                                            resolve ("El pedido sera enviado");            //Si una promesa se cumple la funcion resolve cambia el estado de la promesa de pendiente a cumplida.
-                                            } else {
-                                            reject ("El pedido no podra ser enviado");    //Si la funcion no se cumple se mostrara el resultado de reject.
+                                function ordenPedido() {
+                                    return new Promise(function (resolve, reject) {    //Se agrega la funcion new y Promise para crear un objeto promesa.
+                                        if (promesAR.direccion === "Miami" && promesAR.order === "O2321" && promesAR.producto === "pizza") {
+                                        resolve ("El pedido sera enviado");            //Si una promesa se cumple la funcion resolve cambia el estado de la promesa de pendiente a cumplida.
+                                        } else {
+                                        reject ("El pedido no podra ser enviado");    //Si la funcion no se cumple se mostrara el resultado de reject.
+                                    }
+                                    });
+                                }
+                                function estado() {
+                                    return new Promise((resolve, reject) => {
+                                        if (estados.actividad.activo !== "No" && estados.actividad.advertencias <= 0) {
+                                            resolve ("Cuenta limpia y pedido confirmado");
+                                        } else {
+                                            reject ("Cuenta con restricciones");
                                         }
-                                        });
-                                    }
-                                    function estado() {
-                                        return new Promise((resolve, reject) => {
-                                            if (estados.actividad.activo !== "No" && estados.actividad.advertencias <= 0) {
-                                                resolve ("Cuenta limpia y pedido confirmado");
-                                            } else {
-                                                reject ("Cuenta con restricciones");
-                                            }
-                                        });
-                                    }
-                                    function estadoAccount() {
-                                        return estado();                //Verifica si el "estado" cumple las condiciones y pasa a la siguiente verificacion que es "estadoPedido".
-                                    }
-                                    function estadoPedido() {
-                                        return ordenPedido();           //Si "estado" cumple las condiciones, pasa a la segunda verificacion que es "ordenPedido"
-                                    }
-                                    function procesoValidado(valided) {
-                                        console.log(valided);           //Si todas la condiciones cumplen, ejecuta "procesoValidado".
-                                    }
-                                    function pedidoFallado(failureTicket) {
-                                        console.log(failureTicket);     //Si algo falla en cualquier punto, ejecuta "pedidoFallado".
-                                    }
-                                    const verificacion = ordenPedido();
-                                    verificacion
-                                    .then(estadoAccount)    //Si el "estado" cumple las condiciones pasa a la siguiente función.
-                                    .then(estadoPedido)     //Si el "estadoPedido" cumple las condiciones pasa a la siguiente función.
-                                    .then(procesoValidado)  //Si todo esta correcto, muestra "El pedido sera enviado". Esto se muestra debido a que la ultima funcion en ejecutarse fue "estadoPedido"
-                                    .catch(pedidoFallado);  //Si hay algun error en "ordenPedido" muestra el error "El pedido no podra ser enviado" 
-                                                            //Si hay un error en el "estado" muestra el error "Cuenta con restricciones".
+                                    });
+                                }
+                                function estadoAccount() {
+                                    return estado();                //Verifica si el "estado" cumple las condiciones y pasa a la siguiente verificacion que es "estadoPedido".
+                                }
+                                function estadoPedido() {
+                                    return ordenPedido();           //Si "estado" cumple las condiciones, pasa a la segunda verificacion que es "ordenPedido"
+                                }
+                                function procesoValidado(valided) {
+                                    console.log(valided);           //Si todas la condiciones cumplen, ejecuta "procesoValidado".
+                                }
+                                function pedidoFallado(failureTicket) {
+                                    console.log(failureTicket);     //Si algo falla en cualquier punto, ejecuta "pedidoFallado".
+                                }
+                                const verificacion = ordenPedido();
+                                verificacion
+                                .then(estadoAccount)    //Si el "estado" cumple las condiciones pasa a la siguiente función.
+                                .then(estadoPedido)     //Si el "estadoPedido" cumple las condiciones pasa a la siguiente función.
+                                .then(procesoValidado)  //Si todo esta correcto, muestra "El pedido sera enviado". Esto se muestra debido a que la ultima funcion en ejecutarse fue "estadoPedido"
+                                .catch(pedidoFallado);  //Si hay algun error en "ordenPedido" muestra el error "El pedido no podra ser enviado" 
+                                                        //Si hay un error en el "estado" muestra el error "Cuenta con restricciones".
 
 
         resolve             (Es una funcion promesa que representa una promesa cumplida).

@@ -158,7 +158,7 @@ console.log("------")
 
 const dr2 = () => {
   // Complete (, [, {
-  function saca(arr) {
+  function saca(str) {
     let stack = []
     const par = {
       ')': '(',
@@ -166,7 +166,7 @@ const dr2 = () => {
       '}': '{'
     }
 
-    for (let c of arr) {
+    for (let c of str) {
       if (c === "(" || c === "[" || c === "{") {
         stack.push(c)
       } else {
@@ -215,6 +215,97 @@ console.log("------")
 
 
 const dr3 = () => {
+  // 1. Big O = O(1) — Constante
+  // Complejidad: el tiempo de ejecución no depende del tamaño del array.
+  function getFirst(numbers) {
+    return numbers[0];
+  }
 
+
+
+  // 2. Big O = O(log n)) — Logarítmica
+  // Complejidad: el problema se reduce a la mitad en cada iteración.
+  function binarySearch(numbers, target) {
+    let left = 0;
+    let right = numbers.length - 1;
+
+    while (left <= right) {
+      const mid = Math.floor((left + right) / 2);
+
+      if (numbers[mid] === target) return mid;
+
+      if (numbers[mid] < target) {
+        left = mid + 1;
+      } else {
+        right = mid - 1;
+      }
+    }
+
+    return -1;
+  }
+
+
+
+  // 3. Big O = O(n) — Lineal
+  // Complejidad: el trabajo crece proporcionalmente al número de elementos.
+  function sumNumbers(numbers) {
+    let sum = 0;
+
+    for (const num of numbers) {
+      sum += num;
+    }
+
+    return sum;
+  }
+
+
+
+  // 4. Big O = O(n log n)) — Linealítmica
+  // Complejidad: combina un crecimiento lineal con uno logarítmico. Es habitual en algoritmos de ordenamiento eficientes.
+  function sortNumbers(numbers) {
+    return [...numbers].sort((a, b) => a - b);
+  }
+
+
+
+  // 5. Big O = O(n²) — Cuadrática
+  // Complejidad: normalmente aparece cuando un bucle recorre los elementos y, dentro de él, otro bucle vuelve a recorrer una cantidad proporcional a ellos.
+  function printPairs(numbers) {
+    for (let i = 0; i < numbers.length; i++) {
+      for (let j = 0; j < numbers.length; j++) {
+        console.log(numbers[i], numbers[j]);
+      }
+    }
+  }
+
+
+
+  // 6. Big O = O(²n) — Exponencial
+  // Complejidad: el trabajo puede duplicarse cada vez que aumenta en uno el tamaño de entrada.
+  function fibonacci(n) {
+    if (n <= 1) return n;
+
+    return fibonacci(n - 1) + fibonacci(n - 2);
+  }
+
+
+
+  // 7. Big O = O(n!) — Factorial
+  // Complejidad: el trabajo crece factorialmente. Aparece, por ejemplo, al generar todas las permutaciones posibles de (n) elementos.
+  function permutations(items) {
+    if (items.length === 0) return [[]];
+
+    const result = [];
+
+    for (let i = 0; i < items.length; i++) {
+      const rest = items.filter((_, j) => j !== i);
+
+      for (const permutation of permutations(rest)) {
+        result.push([items[i], ...permutation]);
+      }
+    }
+
+    return result;
+  }
 }
 dr3()

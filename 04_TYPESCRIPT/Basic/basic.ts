@@ -59,6 +59,12 @@ disney = true
 
 
 
+// UNKNOWN
+let someValue: unknown = "This value is unknow but you can convert it to antoher type"
+let stringSomeValue = (someValue as string)
+
+
+
 // OBJECT
 const developer = {
     nombre: "Diego",
@@ -91,6 +97,32 @@ function greet2(name: string, age: number = 20): string {
     return `Hola, mi nombre es ${name} y tengo ${age} años.`
 }
 
+
+
+// GENERICS
+function identity<T>(value: T) {
+    return value
+}
+identity<string>("Hello")
+identity<number>(1)
+identity<boolean>(true)
+
+
+function identityArr<T>(value: T[]) {
+    return value[0]
+}
+identityArr([1, 2, 3])
+identityArr(["1", "2", "3"])
+
+
+type ApiResponse<T> = {
+    status: number,
+    data: T
+}
+const response: ApiResponse<{name: string, age: number}> = {
+    status: 200,
+    data: {name: "Diego", age: 21}
+} 
 
 
 // CLASS
@@ -213,3 +245,32 @@ type Persona2 = {
     edad: number
     saludar(): void
 }
+
+
+// UTILITY TYPES
+type exampleApi = {
+    name: string,
+    age: number,
+    email: string,
+    password: string,
+}
+
+// OMIT
+// Construct a type with the properties of T except for those in type K
+type UserWithoutPassword = Omit<exampleApi, "password">
+
+// PARTIAL
+// Make all properties in optional
+type UserPartial = Partial<exampleApi>
+
+// PICK
+// From T, pick a set of properties whose keys are in the union K
+type UserPick = Pick<exampleApi, "age" | "email" | "password">
+
+// EXCLUDE
+// Exclude from T those types that are assignable to U
+type UserExclude = Exclude<exampleApi, "name" | "age">
+
+
+// Combinated
+type UserBothCombines = Partial<Omit<exampleApi, "password">>

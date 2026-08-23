@@ -20,6 +20,10 @@
 
       set()                       (Permite crear un conjunto de valores unicos).
 
+      .add                        (Permite agregar un valor al conjunto).
+
+      .remove                     (Permite eliminar un valor del conjunto).
+
       .issubset(val, val)         (Permite verificar si un conjunto de valores esta dentro de un set devolviendo True o False).
 
       .union(variable)            (Permite unir dos conjuntos de variables).
